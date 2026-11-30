@@ -17,7 +17,9 @@ We think that embedded software deserves the same developer experience as modern
 Please do not open public issues for security vulnerabilities. 
 
 ## License
-Modeloop is proprietary software unless a separate written license agreement says otherwise. See [LICENSE](LICENSE) for details.
+The example models and their supporting files are licensed under the [MIT License](LICENSE).
+
+The official Modeloop logo (`assets/official_icon.png`) is excluded from the MIT License. All rights to the logo are reserved. The Modeloop application remains proprietary and is governed by its own license terms.
 
 ## Links
 - Web app: https://modeloop.app/
