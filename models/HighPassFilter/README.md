@@ -2,11 +2,13 @@
 
 This first-order filter responds to changes in the input. It adds the current input minus the previous input to the previous output, then multiplies the result by `a = 0.9`. Both stored samples start at zero. A constant input produces an output that decays toward zero.
 
+![High-Pass Filter diagram in Modeloop showing the input and output delays and the filter coefficient.](overview.png)
+
 ## Open in Modeloop
 
 [Open High-Pass Filter in Modeloop](https://modeloop.app/examples/high-pass-filter)
 
-The [standalone MDL](HighPassFilter.mdl) works with the `mdlp` CLI. To recreate the model in Modeloop, paste the sections below into the MDL editor.
+To recreate the model from text, open a model in Modeloop and paste the sections below into the MDL editor. The editor takes the component name from the open model.
 
 ```mdl
 inputs:
@@ -28,4 +30,8 @@ The input is a 1 Hz sine wave with amplitude 1. The chart shows the first two cy
 
 ![First two cycles of a 1 Hz sine and the high-pass output. The output settles into a sine that leads the input and has lower amplitude.](simulation.png)
 
-The trace comes from compiled C generated from the standalone MDL. All 1,000 samples match the bundled Modeloop example under the same input and timing.
+### Try a larger filter coefficient
+
+In the MDL editor, change `a` from `0.9` to `0.98`, apply the change, and rerun the same scenario. At 1 Hz, the peak output magnitude rises from about 0.49 to 0.94 for an input amplitude of 1. The larger coefficient attenuates this sine wave less. The chart shows one cycle after the startup transient.
+
+![One cycle of the input sine and two high-pass outputs. The output with a equal to 0.98 is closer in amplitude to the input.](parameter-comparison.png)

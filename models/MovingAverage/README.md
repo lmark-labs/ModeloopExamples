@@ -8,6 +8,8 @@ out[k] = (in[k] + in[k-1] + in[k-2]) / 3
 
 Both delays start at zero. The first output is one third of the first input, and the second output still includes one zero. From the third execution onward, all three terms come from the input.
 
+![Moving Average diagram in Modeloop showing two unit delays, the sum, and division by three.](overview.png)
+
 ## Open in Modeloop
 
 [Open Moving Average in Modeloop](https://modeloop.app/examples/moving-average)

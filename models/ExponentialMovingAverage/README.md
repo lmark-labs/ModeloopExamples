@@ -6,7 +6,7 @@ This model smooths an input by combining 15% of the current sample with 85% of t
 
 [Open Exponential Moving Average in Modeloop](https://modeloop.app/examples/exponential-moving-average)
 
-The [standalone MDL](ExponentialMovingAverage.mdl) works with the `mdlp` CLI. To recreate the model in Modeloop, paste the sections below into the MDL editor.
+To recreate the model from text, open a model in Modeloop and paste the sections below into the MDL editor. The editor takes the component name from the open model.
 
 ```mdl
 inputs:
@@ -24,5 +24,3 @@ diagram:
 The input ramps from 0 to 6 over 8 s and then holds. During the ramp the average trails the input by about 0.0425 signal units. The chart zooms in around 8 s, where the input stops rising and the average closes the gap.
 
 ![Input ramp and exponential moving average near the end of the ramp at 8 s. The average gradually converges to 6.](simulation.png)
-
-The trace comes from compiled C generated from the standalone MDL. All 1,000 samples match the bundled Modeloop example under the same input and timing.

@@ -2,11 +2,13 @@
 
 This model caps how quickly an output can rise or fall. It compares the input with the previous output and clamps that difference before updating the output. With a 10 ms sample interval, the limits of −0.8 and +1.4 units per second allow changes of −0.008 to +0.014 per sample. The output starts at zero.
 
+![Rate Limiter diagram in Modeloop. A saturation block limits the change from the previous output.](overview.png)
+
 ## Open in Modeloop
 
 [Open Rate Limiter in Modeloop](https://modeloop.app/examples/rate-limiter)
 
-The [standalone MDL](RateLimiter.mdl) works with the `mdlp` CLI. To recreate the model in Modeloop, paste the sections below into the MDL editor.
+To recreate the model from text, open a model in Modeloop and paste the sections below into the MDL editor. The editor takes the component name from the open model.
 
 ```mdl
 inputs:
@@ -33,4 +35,8 @@ The input ramps from 0 to 8 over 4 s and then holds. Its rising slope is 2 units
 
 ![Input ramp and rate-limited output. The output rises more slowly than the input and catches up after the input levels off.](simulation.png)
 
-The trace comes from compiled C generated from the standalone MDL. All 1,000 samples match the bundled Modeloop example under the same input and timing.
+### Try a lower rising rate limit
+
+In the MDL editor, change `Rup` from `1.4` to `1.0`, apply the change, and rerun the same scenario. At 4 s, when the input reaches 8, the output is about 4.0 with the lower limit and 5.6 with the original limit. The lower limit delays catch-up from 5.72 s to 8.00 s.
+
+![The same input ramp with two rising rate limits. The output reaches 8 later when Rup is 1.0.](parameter-comparison.png)

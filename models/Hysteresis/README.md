@@ -2,11 +2,13 @@
 
 This model converts a numeric input to a Boolean state. The output switches on at or above the upper threshold of 0.6 and off at or below the lower threshold of 0.4. Between the thresholds a unit delay preserves the previous state. The stored state starts off.
 
+![Hysteresis diagram in Modeloop showing the upper and lower threshold comparisons and the stored state.](overview.png)
+
 ## Open in Modeloop
 
 [Open Hysteresis in Modeloop](https://modeloop.app/examples/hysteresis)
 
-The [standalone MDL](Hysteresis.mdl) works with the `mdlp` CLI. To recreate the model in Modeloop, paste the sections below into the MDL editor.
+To recreate the model from text, open a model in Modeloop and paste the sections below into the MDL editor. The editor takes the component name from the open model.
 
 ```mdl
 inputs:
@@ -29,4 +31,8 @@ The input is a 0.4 Hz sine wave with amplitude 1.2, offset 0.1, and phase 0.9 ra
 
 ![Sine input and its two thresholds above the on/off output. The output retains its state while the input is between the thresholds.](simulation.png)
 
-The trace comes from compiled C generated from the standalone MDL. All 1,000 samples match the bundled Modeloop example under the same input and timing.
+### Try a higher switch-on threshold
+
+In the MDL editor, change `High` from `0.6` to `1.0`, apply the change, and rerun the same scenario. The output switches back on at 2.48 s instead of 2.32 s, a delay of 160 ms. The switch-off threshold stays at `0.4`, so both runs switch off at 0.80 s.
+
+![The rising sine crosses the 0.6 threshold before the 1.0 threshold. The shaded interval shows where only the original output is on.](parameter-comparison.png)
