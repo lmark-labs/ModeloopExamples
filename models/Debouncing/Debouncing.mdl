@@ -1,0 +1,18 @@
+component Debouncing:
+    inputs:
+        x: float64
+    outputs:
+        y: float64
+        c: int32
+    parameters:
+        N: int32 = 3
+    diagram:
+        previous_output = UnitDelay(next_output, initial=0.0)
+        previous_count = UnitDelay(next_count, initial=0, type=int32)
+        same = LogicalAnd(LessEqual(x, previous_output), GreaterEqual(x, previous_output))
+        incremented = Saturation(previous_count + 1.0, 0.0, N)
+        next_count = Selector(same, incremented, 0.0)
+        accepted = GreaterEqual(next_count, N)
+        next_output = Selector(accepted, previous_output, x)
+        c = next_count
+        y = next_output

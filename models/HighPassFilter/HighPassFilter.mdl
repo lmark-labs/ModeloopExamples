@@ -1,0 +1,12 @@
+component HighPassFilter:
+    inputs:
+        in: float64
+    outputs:
+        out: float64
+    parameters:
+        a: float32 = 0.9
+    diagram:
+        previous_input = UnitDelay(in, initial=0.0)
+        previous_output = UnitDelay(filtered, initial=0.0)
+        filtered = a * (in - previous_input + previous_output)
+        out = filtered

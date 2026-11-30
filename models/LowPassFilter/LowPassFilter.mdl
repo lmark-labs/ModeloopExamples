@@ -1,0 +1,12 @@
+component LowPassFilter:
+    inputs:
+        xK: float64
+    outputs:
+        yK: float64
+    parameters:
+        a: float64 = 0.5
+        b: float64 = 0.4
+    diagram:
+        previous = UnitDelay(filtered, initial=0.0)
+        filtered = xK * b + a * previous
+        yK = filtered

@@ -1,0 +1,17 @@
+component RateLimiter:
+    inputs:
+        xK: float32
+    outputs:
+        yK: float32
+    parameters:
+        Rdwn: float32 = -0.8
+        Rup: float32 = 1.4
+        Ts: float32 = 0.01
+    diagram:
+        previous = UnitDelay(limited, initial=0, type=float32)
+        requested_increment = xK - previous
+        lower_increment = Rdwn * Ts
+        upper_increment = Ts * Rup
+        increment = Saturation(requested_increment, lower_increment, upper_increment)
+        limited = increment + previous
+        yK = limited

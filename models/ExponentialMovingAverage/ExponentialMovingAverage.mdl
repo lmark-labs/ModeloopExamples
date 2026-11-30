@@ -1,0 +1,9 @@
+component ExponentialMovingAverage:
+    inputs:
+        in: float64
+    outputs:
+        out: float64
+    diagram:
+        previous = UnitDelay(average, initial=0.0)
+        average = in * 0.15 + 0.85 * previous
+        out = average

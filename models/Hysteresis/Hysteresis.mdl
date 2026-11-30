@@ -1,0 +1,13 @@
+component Hysteresis:
+    inputs:
+        x: float64
+    outputs:
+        y: bool
+    parameters:
+        Low: float64 = 0.4
+        High: float64 = 0.6
+    diagram:
+        previous = UnitDelay(next_state, initial=0, type=bool)
+        hold_or_off = Selector(LessEqual(x, Low), previous, Constant(value=0, type=bool))
+        next_state = Selector(GreaterEqual(x, High), hold_or_off, Constant(value=1, type=bool))
+        y = next_state
