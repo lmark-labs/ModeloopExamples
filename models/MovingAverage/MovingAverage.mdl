@@ -1,0 +1,11 @@
+component MovingAverage:
+    inputs:
+        in: float64
+    outputs:
+        out: float64
+    diagram:
+        previous = UnitDelay(in, initial=0.0)
+        two_samples_ago = UnitDelay(previous, initial=0.0)
+        sample_sum = in + previous + two_samples_ago
+        observe movingAverage = sample_sum / 3.0
+        out = movingAverage

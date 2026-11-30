@@ -12,6 +12,9 @@
 
 We think that embedded software deserves the same developer experience as modern web development. Modeloop is here to facilitate this workflow.
 
+## How to use
+
+Pick a model from the models/ directory. Since Modeloop supports both graphical and text-based editing, you can use the link in its README to open the example directly in Modeloop or copy and paste the MDL into the text editor.
 
 ## Security
 Please do not open public issues for security vulnerabilities. 
@@ -25,5 +28,3 @@ The official Modeloop logo (`assets/official_icon.png`) is excluded from the MIT
 - Web app: https://modeloop.app/
 - Website: https://www.modeloop.app/
 - Blog: https://www.modeloop.app/blog
-- Pricing: https://www.modeloop.app/pricing
-- GitHub organization: https://github.com/modeloop
