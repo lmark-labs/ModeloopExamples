@@ -1,0 +1,31 @@
+component QuarterCarSuspension:
+    outputs:
+        body_position_m: float64
+        wheel_position_m: float64
+        body_acceleration_mps2: float64
+        wheel_acceleration_mps2: float64
+    parameters:
+        SuspensionStiffness: float64 = 16000.0
+        SuspensionDamping: float64 = 1000.0
+        TireStiffness: float64 = 190000.0
+    diagram:
+        road = SineSource(amplitude=0.025, frequency=1.2, offset=0.0, phase=0.0)
+        body_position_m, wheel_position_m, body_acceleration_mps2, wheel_acceleration_mps2 = callback QuarterCarSusp(road) every 1ms:
+            body_position = Integral(body_velocity, initial=0.0)
+            wheel_position = Integral(wheel_velocity, initial=0.0)
+            body_velocity = Integral(body_acceleration, initial=0.0)
+            wheel_velocity = Integral(wheel_acceleration, initial=0.0)
+            suspension_force = container SuspensionForceModel(body_position, wheel_position, body_velocity, wheel_velocity):
+                deflection = body_position - wheel_position
+                relative_velocity = body_velocity - wheel_velocity
+                force = deflection * SuspensionStiffness + relative_velocity * SuspensionDamping
+                output force
+            body_acceleration = container SprungMassAcceleration(suspension_force):
+                acceleration = (suspension_force * -1.0) * 0.0034482758620689655
+                output acceleration
+            wheel_acceleration = container WheelTireAcceleration(suspension_force, road, wheel_position):
+                tire_deflection = wheel_position - road
+                net_force = suspension_force - tire_deflection * TireStiffness
+                acceleration = net_force * 0.01694915254237288
+                output acceleration
+            output body_position, wheel_position, body_acceleration, wheel_acceleration

@@ -1,0 +1,28 @@
+component InvertedPendulum:
+    outputs:
+        cart_position_m: float64
+        pendulum_angle_rad: float64
+        control_force_n: float64
+    parameters:
+        PositionGain: float64 = -5.0
+        VelocityGain: float64 = -5.0
+        AngleGain: float64 = 50.0
+        RateGain: float64 = 12.0
+    diagram:
+        reference_force = StepSource(initial_value=0.0, final_value=0.2, step_time=0.0)
+        cart_position_m, pendulum_angle_rad, control_force_n = callback InvertedPendulumDynamics(reference_force) every 1ms:
+            cart_position = Integral(cart_velocity, initial=0.0)
+            cart_velocity = Integral(cart_acceleration, initial=0.0)
+            angle = Integral(angular_rate, initial=0.05)
+            angular_rate = Integral(angular_acceleration, initial=0.0)
+            control_force = container StateFeedbackController(cart_position, cart_velocity, angle, angular_rate, reference_force):
+                feedback = cart_position * PositionGain + cart_velocity * VelocityGain + angle * AngleGain + angular_rate * RateGain
+                force = reference_force - feedback
+                output force
+            cart_acceleration = container CartAccelerationModel(cart_velocity, control_force, angle):
+                acceleration = control_force * 1.8181818181818181 + cart_velocity * -0.18181818181818182 + angle * 2.6754545454545453
+                output acceleration
+            angular_acceleration = container PendulumAngleDynamics(control_force, cart_velocity, angle):
+                acceleration = control_force * 4.545454545454546 + cart_velocity * -0.4545454545454546 + angle * 31.213636363636365
+                output acceleration
+            output cart_position, angle, control_force

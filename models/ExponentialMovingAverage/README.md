@@ -2,6 +2,8 @@
 
 This model smooths an input by combining 15% of the current sample with 85% of the previous output. A unit delay stores the output between samples and starts at zero. The weights sum to one, so the output approaches a constant input without a steady-state offset.
 
+![Exponential Moving Average in the Modeloop canvas, with the input weight, feedback weight, and unit delay.](overview.png)
+
 ## Open in Modeloop
 
 [Open Exponential Moving Average in Modeloop](https://modeloop.app/examples/exponential-moving-average)

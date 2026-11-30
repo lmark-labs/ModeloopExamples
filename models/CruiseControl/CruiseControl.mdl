@@ -1,0 +1,24 @@
+component CruiseControl:
+    outputs:
+        vehicle_speed_mps: float64
+        drive_force_n: float64
+        vehicle_acceleration_mps2: float64
+    parameters:
+        Kp: float64 = 800.0
+        Ki: float64 = 40.0
+    diagram:
+        target_speed = StepSource(initial_value=20.0, final_value=27.78, step_time=2.0)
+        vehicle_speed_mps, drive_force_n, vehicle_acceleration_mps2 = callback CruiseControlDynamics(target_speed) every 1ms:
+            vehicle_speed = Integral(acceleration, initial=20.0)
+            drive_force = container SpeedController_PI(target_speed, vehicle_speed):
+                error = target_speed - vehicle_speed
+                integrated_error = Integral(error, initial=0.0)
+                force = Kp * error + integrated_error * Ki
+                output force
+            acceleration = container VehicleAccelerationModel(drive_force, vehicle_speed):
+                speed_squared = vehicle_speed * vehicle_speed
+                road_load = speed_squared * 0.42 + 150.0
+                net_force = drive_force - road_load
+                vehicle_acceleration = net_force * 0.0006666666666666666
+                output vehicle_acceleration
+            output vehicle_speed, drive_force, acceleration
