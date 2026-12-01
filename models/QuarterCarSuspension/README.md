@@ -2,6 +2,18 @@
 
 This model represents one corner of a vehicle as two coupled masses. A spring and damper connect the body to the wheel, and a tire spring connects the wheel to the road. A 1 ms callback computes the forces and integrates each mass’s acceleration and velocity. The model exposes body and wheel position and acceleration.
 
+## Watch the suspension respond
+
+![Animated quarter-car test rig with synchronized displacement and acceleration plots. The wheel follows the oscillating road platform while the body mass moves through a larger range and lags behind.](quarter-car-suspension.gif)
+
+The road platform moves with the 1.2 Hz, ±25 mm sine input. The wheel hub and body mass follow `wheel_position_m` and `body_position_m`, and the tire’s contact patch follows the road. The animation tracks five seconds of samples from the callback generated from [QuarterCarSuspension.mdl](QuarterCarSuspension.mdl).
+
+## How the animation maps to the model
+
+- `SuspensionForceModel` combines the spring force from relative displacement with the damping force from relative velocity.
+- `SprungMassAcceleration` applies that force to the body with the opposite sign. The callback integrates the resulting acceleration to obtain body velocity and the displacement shown in green.
+- `WheelTireAcceleration` applies the suspension force to the wheel and includes the tire force from the difference between wheel and road displacement. The callback integrates the resulting acceleration to obtain wheel velocity and displacement.
+
 ![Quarter-Car Suspension in the Modeloop canvas, with the road source, dynamics callback, and body and wheel outputs.](overview.png)
 
 ## Open in Modeloop
