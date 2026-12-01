@@ -2,6 +2,18 @@
 
 A cart moves horizontally to balance an inverted pendulum near its upright position. The model uses linearized cart and pendulum dynamics. A feedback controller calculates the cart force from cart position and velocity, pendulum angle and angular rate, and a reference force. A 1 ms callback updates the dynamics and publishes cart position, pendulum angle, and control force.
 
+## Watch the pendulum balance
+
+![Animated test rig with synchronized plots. The cart moves left as the pendulum recovers from a 2.86° tilt. The arrow shows the direction of the applied control force.](inverted-pendulum.gif)
+
+The cart follows `cart_position_m`, and the rod rotates by `pendulum_angle_rad` relative to the dashed upright guide. The arrow follows the sign and magnitude of `control_force_n`. The animation and traces use the same samples from the callback generated from [InvertedPendulum.mdl](InvertedPendulum.mdl).
+
+## How the animation maps to the model
+
+- `StateFeedbackController` subtracts the weighted cart position, cart velocity, pendulum angle, and angular rate from the 0.2 N reference. The initial tilt produces an applied force of −2.30 N.
+- `CartAccelerationModel` uses the applied force, cart velocity, and pendulum angle to compute the cart acceleration. The integrators turn that acceleration into velocity and position, which moves the cart along the rail.
+- `PendulumAngleDynamics` uses the same force, velocity, and angle to compute angular acceleration. The integrators produce angular rate and angle, which rotate the rod and feed back into the controller.
+
 ![Inverted Pendulum in the Modeloop canvas, with the reference force, dynamics callback, and its three outputs.](overview.png)
 
 ## Open in Modeloop
