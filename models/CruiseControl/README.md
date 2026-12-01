@@ -2,6 +2,18 @@
 
 A PI controller regulates the speed of a 1,500 kg vehicle. The controller converts speed error into drive force, and the vehicle model subtracts rolling resistance and speed-dependent aerodynamic drag before integrating acceleration. A 1 ms callback publishes speed, drive force, and acceleration.
 
+## Watch the vehicle respond
+
+![Animated side view of the vehicle with synchronized speed and drive-force plots. At 2 seconds the target jumps from 72 to 100 km/h, the drive force rises to 6.44 kN, and the vehicle accelerates toward the target.](cruise-control.gif)
+
+The road scrolls according to the simulated distance traveled. The readouts and plot cursors show the same instant in the 25-second run, sampled from the callback generated from [CruiseControl.mdl](CruiseControl.mdl).
+
+## How the animation maps to the model
+
+- `target_speed` supplies the setpoint. Its step at 2 s raises the requested speed from 20 to 27.78 m/s (72 to 100 km/h).
+- `SpeedController_PI` compares the setpoint with the speed from the `Integral` block, published as `vehicle_speed_mps`, and produces `drive_force_n`. The force peaks at the step, then falls as the speed error shrinks.
+- `VehicleAccelerationModel` subtracts road load from the drive force and divides by the vehicle mass to produce `vehicle_acceleration_mps2`. The `Integral` block converts acceleration to vehicle speed and feeds it back to the controller.
+
 ![Cruise Control in the Modeloop canvas, with the target-speed source, dynamics callback, and vehicle outputs.](overview.png)
 
 ## Open in Modeloop
