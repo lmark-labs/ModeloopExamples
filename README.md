@@ -17,7 +17,7 @@ We think that embedded software deserves the same developer experience as modern
 Pick a model from the models/ directory. Since Modeloop supports both graphical and text-based editing, you can use the link in its README to open the example directly in Modeloop or copy and paste the MDL into the text editor.
 
 - [Low-Pass Filter](https://modeloop.app/examples/low-pass-filter) · Smooth rapid changes in an input signal with a first-order filter.
-- [Debouncing](https://modeloop.app/examples/debouncing) · Accept a changed input after it stays different for three consecutive samples.
+- [Debouncing](https://modeloop.app/examples/debouncing) · Accept a new input value after it stays stable for three consecutive samples.
 - [Cruise Control](https://modeloop.app/examples/cruise-control) · Regulate vehicle speed with a PI controller.
 - [Inverted Pendulum](https://modeloop.app/examples/inverted-pendulum) · Balance a pendulum upright by moving its cart.
 - [Quarter-Car Suspension](https://modeloop.app/examples/suspension) · Simulate how the vehicle body and wheel respond to a road disturbance.

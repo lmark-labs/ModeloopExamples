@@ -7,12 +7,21 @@ component Debouncing:
     parameters:
         N: int32 = 3
     diagram:
+        previous_input = UnitDelay(x, initial=0.0)
         previous_output = UnitDelay(next_output, initial=0.0)
         previous_count = UnitDelay(next_count, initial=0, type=int32)
-        same = LogicalAnd(LessEqual(x, previous_output), GreaterEqual(x, previous_output))
-        incremented = Saturation(previous_count + 1.0, 0.0, N)
-        next_count = Selector(same, incremented, 0.0)
-        accepted = GreaterEqual(next_count, N)
-        next_output = Selector(accepted, previous_output, x)
+        matches_output, matches_previous = container InputMatch(x, previous_output, previous_input):
+            matches_output = LogicalAnd(LessEqual(x, previous_output), GreaterEqual(x, previous_output))
+            matches_previous = LogicalAnd(LessEqual(x, previous_input), GreaterEqual(x, previous_input))
+            output matches_output, matches_previous
+        next_count = container CounterUpdate(matches_output, matches_previous, previous_count, N):
+            incremented = Saturation(previous_count + 1.0, 0.0, N)
+            candidate_count = Selector(matches_previous, 1.0, incremented)
+            count = Selector(matches_output, candidate_count, 0.0)
+            output count
+        next_output = container OutputUpdate(next_count, N, x, previous_output):
+            accepted = GreaterEqual(next_count, N)
+            selected = Selector(accepted, previous_output, x)
+            output selected
         c = next_count
         y = next_output
