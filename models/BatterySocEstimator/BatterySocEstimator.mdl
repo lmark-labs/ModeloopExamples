@@ -1,0 +1,38 @@
+component BatterySocEstimator:
+    inputs:
+        current: float32
+        voltage: float32
+        temperature: float32
+    outputs:
+        soc: float32
+    parameters:
+        sample_seconds: float32 = 1.0
+        rest_current_a: float32 = 0.05
+        rest_seconds: float32 = 30.0
+        correction_gain: float32 = 0.05
+    diagram:
+        previous_soc = UnitDelay(bounded_soc, initial=0.6, type=float32)
+        counted_soc = container CoulombCounting(current, temperature, previous_soc, sample_seconds):
+            capacity_as = Block(temperature, kind="curve", ports=[{"name":"in","direction":"input"},{"name":"out","direction":"output"}], parameters={"x_data": [-20.0, 0.0, 25.0, 45.0], "y_data": [6480.0, 8640.0, 10800.0, 10800.0], "interpolation_type": "linear"})
+            charge_removed_as = current * sample_seconds
+            soc_removed = charge_removed_as / capacity_as
+            counted_soc = previous_soc - soc_removed
+            output counted_soc
+        rested = container RestDetection(current, sample_seconds, rest_current_a, rest_seconds):
+            zero_seconds = Constant(value=0.0, type=float32)
+            previous_elapsed = UnitDelay(elapsed, initial=0.0, type=float32)
+            near_zero_current = LessEqual(Abs(current), rest_current_a)
+            elapsed_candidate = Saturation(previous_elapsed + sample_seconds, zero_seconds, rest_seconds)
+            elapsed = Selector(near_zero_current, zero_seconds, elapsed_candidate)
+            rested = GreaterEqual(elapsed, rest_seconds)
+            output rested
+        corrected_soc = container VoltageCorrection(counted_soc, voltage, temperature, rested, correction_gain):
+            voltage_soc = Block(voltage, temperature, kind="map_2d", ports=[{"name":"x_in","direction":"input"},{"name":"y_in","direction":"input"},{"name":"out","direction":"output"}], parameters={"x_data": [3.0, 3.4, 3.7, 3.9, 4.2], "y_data": [-20.0, 0.0, 25.0, 45.0], "z_data": [[0.0, 0.0, 0.0, 0.0], [0.10, 0.08, 0.06, 0.05], [0.45, 0.40, 0.35, 0.33], [0.75, 0.72, 0.70, 0.68], [1.0, 1.0, 1.0, 1.0]]})
+            voltage_error = voltage_soc - counted_soc
+            adjustment = voltage_error * correction_gain
+            zero_correction = Constant(value=0.0, type=float32)
+            correction = Selector(rested, zero_correction, adjustment)
+            corrected_soc = counted_soc + correction
+            output corrected_soc
+        observe bounded_soc = Saturation(corrected_soc, lower=0.0, upper=1.0)
+        soc = bounded_soc

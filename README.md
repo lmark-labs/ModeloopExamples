@@ -21,6 +21,7 @@ Pick a model from the models/ directory. Since Modeloop supports both graphical 
 - [Cruise Control](https://modeloop.app/examples/cruise-control) · Regulate vehicle speed with a PI controller.
 - [Inverted Pendulum](https://modeloop.app/examples/inverted-pendulum) · Balance a pendulum upright by moving its cart.
 - [Quarter-Car Suspension](https://modeloop.app/examples/suspension) · Simulate how the vehicle body and wheel respond to a road disturbance.
+- [Battery State-of-Charge Estimator](models/BatterySocEstimator/) · Track charge with coulomb counting, temperature-dependent capacity, and rest-only voltage correction.
 
 
 ## Security
